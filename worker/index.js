@@ -37,6 +37,7 @@ const MAX_HISTORY_MESSAGES = 20 // 10 turns
 const MAX_MESSAGE_CHARS = 4000
 
 const SITE_ORIGIN = 'https://akashjames.com'
+const VERONICA_ORIGIN = 'https://veronica.akashjames.com/'
 const GENERIC_ERROR = 'Veronica lost the signal. Try again in a moment.'
 
 // ── Persona ─────────────────────────────────────────────────────────────────
@@ -121,6 +122,8 @@ const careerTimeline = () => ({
 const projectUrl = (p) => {
   if (p.repo) return p.repo
   if (/^https?:\/\//.test(p.href || '')) return p.href
+  // Veronica herself: her home, not a hop through the main site.
+  if ((p.href || '').startsWith('#/chat')) return VERONICA_ORIGIN
   return `${SITE_ORIGIN}/${p.href || ''}`
 }
 

@@ -77,11 +77,20 @@ export function prepareHistory(history) {
   return out
 }
 
-// Drop the consumed ?q= but keep the view's own flags (skin, mock).
-function stripQueryFromHash() {
-  const keep = (location.hash.split('?')[1] || '').split('&').filter(kv => /^(skin|mock)=/.test(kv))
-  const next = '#/chat' + (keep.length ? `?${keep.join('&')}` : '')
-  if (location.hash !== next) { try { history.replaceState(null, '', next) } catch { /* ignore */ } }
+// Drop the consumed ?q= (from the query, or the hash on in-page links) but
+// keep the view's own flags (skin, mock, site).
+function stripQuery() {
+  const keep = (qs) => qs.split('&').filter(kv => /^(skin|mock|site)=/.test(kv))
+  const search = keep(location.search.slice(1))
+  let hash = location.hash
+  if (hash.startsWith('#/chat')) {
+    const h = keep(hash.split('?')[1] || '')
+    hash = '#/chat' + (h.length ? `?${h.join('&')}` : '')
+  }
+  const next = `${location.pathname}${search.length ? `?${search.join('&')}` : ''}${hash}`
+  if (next !== `${location.pathname}${location.search}${location.hash}`) {
+    try { history.replaceState(null, '', next) } catch { /* ignore */ }
+  }
 }
 
 export default function useVeronica() {
@@ -191,10 +200,11 @@ export default function useVeronica() {
 
   // The hero prompt bar and ⌘K stash their question in sessionStorage before
   // navigating, so a stashed seed is the visitor's own words: send it. A bare
-  // `?q=` can come from any third-party link, so it only pre-fills the input.
+  // `?q=` can come from any third-party link (or the hand-over from the main
+  // site: sessionStorage doesn't cross subdomains), so it only pre-fills.
   const seedFromAny = React.useCallback(() => {
     if (seededOnceRef.current) return
-    const q = (parseSearch(location.hash.split('?')[1] || '').q || '').trim()
+    const q = (parseSearch(location.hash.split('?')[1] || '').q || parseSearch(location.search.slice(1)).q || '').trim()
     let stash = ''
     try { stash = (sessionStorage.getItem(SEED_KEY) || '').trim() } catch { /* private mode */ }
     const seed = stash || q
@@ -204,7 +214,7 @@ export default function useVeronica() {
       seededOnceRef.current = true
       if (stash) setTimeout(() => send(stash), 0)
       else setInput(q.slice(0, 2000))
-      stripQueryFromHash()
+      stripQuery()
     }
   }, [send])
 

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import PixelAssembly from '../shared/PixelAssembly.jsx'
+import afterLoader from '../shared/afterLoader.js'
 import { useLenis } from '../../shared/components/lenisContext.js'
 import { subscribe } from '../../shared/scroll/scrollStore.js'
 import { slam, shake, flash, reduced, HI } from './fx.js'
@@ -17,10 +18,11 @@ export default function TitleScreen({ live, onLive }) {
   const startedRef = useRef(false)
   const firedRef = useRef(false)
 
+  // The name slams in as the loading screen wipes away, not hidden under it.
   const assembled = () => {
     if (firedRef.current) return
     firedRef.current = true
-    onLive()
+    afterLoader(onLive)
   }
 
   // The landing: slam, one-frame flash, decaying shake.

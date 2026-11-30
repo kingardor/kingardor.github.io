@@ -94,15 +94,15 @@ try {
   })
 
   // Snapshot once React has rendered the real page — before async API calls
-  // finish and while #loader is still in the DOM. `/` is the edition picker,
-  // which is lazy-loaded, so wait for its content (or the classic hero), not
-  // just the first child of #root (that would be the Suspense placeholder).
+  // finish and while #loader is still in the DOM. `/` is Versus (the main
+  // design), which is lazy-loaded, so wait for its content, not just the first
+  // child of #root (that would be the Suspense placeholder).
   await page.waitForFunction(
     () => document.getElementById('root')?.children.length > 0,
     { timeout: 10_000 }
   )
   await page.waitForFunction(
-    () => document.querySelector('#ed-pick, .ob-hero, .lab-root'),
+    () => document.querySelector('.vs-root, .ob-hero, .lab-root'),
     { timeout: 10_000 }
   ).catch(() => console.warn('  ⚠️  page content not found in 10 s; snapshotting what rendered'))
 
@@ -111,6 +111,8 @@ try {
   // CSS on for every desktop. main.jsx sets these for the real device.
   await page.evaluate(() => {
     document.documentElement.classList.remove('is-lite', 'lenis', 'lenis-stopped')
+    document.documentElement.removeAttribute('data-site')
+    document.documentElement.removeAttribute('data-ld')
   })
   const html = await page.content()
   writeFileSync(join(DIST, 'index.html'), html, 'utf8')

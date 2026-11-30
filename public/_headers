@@ -19,3 +19,9 @@
 
 /fonts/*
   Cache-Control: public, max-age=2592000
+
+# Portrait stage layers (not content-hashed, and they must stay aligned with
+# portrait.meta.json in the bundle): a day, so a visit never refetches them
+# (the stage draws some both as images and as CSS masks).
+/portrait/*
+  Cache-Control: public, max-age=86400

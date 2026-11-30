@@ -2,13 +2,14 @@ import React, { Suspense, useEffect } from 'react'
 import useHashPath from './shared/hooks/useHashPath'
 import { useLenis } from './shared/components/lenisContext.js'
 import CommandPalette from './components/os/CommandPalette.jsx'
+import parseSearch from './shared/utils/parseSearch'
+import { SITE, EDITION, siteUrl } from './shared/utils/site.js'
 
 const ChatPage = React.lazy(() => import('./sections/Chat/ChatRoute'))
 // The pre-redesign homepage (/#/classic) loads only when asked for.
 const Home = React.lazy(() => import('./components/portfolio/Home'))
 const LabRouter = React.lazy(() => import('./proposals/LabRouter.jsx'))
-// Peer-review build: the front door picks between the two candidate designs.
-const EditionPicker = React.lazy(() => import('./editions/EditionPicker.jsx'))
+// Each site opens straight into its design (see shared/utils/site.js).
 const EditionRoute = React.lazy(() => import('./editions/EditionRoute.jsx'))
 const blank = <div style={{ minHeight: '100svh', background: '#050505' }} />
 
@@ -74,6 +75,29 @@ function ChatLoader() {
   )
 }
 
+/**
+ * Veronica lives at veronica.akashjames.com. Chat links on the other sites
+ * (`#/chat`, the hero prompt bar, ⌘K) land here and hand over. A question the
+ * visitor typed travels as `?q=` and only pre-fills there: sessionStorage
+ * doesn't cross subdomains, and a bare `?q=` must never auto-send.
+ */
+function ToVeronica() {
+  useEffect(() => {
+    const hq = parseSearch(location.hash.split('?')[1] || '')
+    let seed = ''
+    try { seed = sessionStorage.getItem('chat:seed') || ''; sessionStorage.removeItem('chat:seed') } catch { /* private mode */ }
+    const q = (seed || hq.q || '').trim().slice(0, 2000)
+    location.replace(siteUrl('veronica', { q, skin: hq.skin || EDITION, mock: hq.mock }))
+  }, [])
+  return blank
+}
+
+/** Send the visitor to another site's front page (old edition links). */
+function Away({ to }) {
+  useEffect(() => { location.replace(siteUrl(to)) }, [to])
+  return blank
+}
+
 export default function App() {
   const path = useHashPath()
   const lenisRef = useLenis()
@@ -81,11 +105,13 @@ export default function App() {
   useEffect(() => {
     const lenis = lenisRef?.current
     if (!lenis) return
-    if (path.startsWith('/chat')) lenis.stop()
+    if (SITE === 'veronica' || path.startsWith('/chat')) lenis.stop()
     else lenis.start()
   }, [path, lenisRef])
 
-  if (path.startsWith('/chat')) {
+  // veronica.akashjames.com is only the chat, whatever the path.
+  if (SITE === 'veronica' || path.startsWith('/chat')) {
+    if (SITE !== 'veronica') return <ToVeronica />
     return (
       <>
         <CommandPalette />
@@ -107,17 +133,10 @@ export default function App() {
     )
   }
 
-  const edition = path.match(/^\/(mint|versus)\b/)?.[1]
-  if (edition) {
-    return (
-      <>
-        <CommandPalette />
-        <Suspense fallback={blank}>
-          <EditionRoute key={edition} edition={edition} />
-        </Suspense>
-      </>
-    )
-  }
+  // Old peer-review links: #/mint and #/versus (and ?edition=) point at the
+  // site that now carries that design.
+  const asked = path.match(/^\/(mint|versus)\b/)?.[1] || location.search.match(/[?&]edition=(mint|versus)\b/)?.[1]
+  if (asked && asked !== EDITION) return <Away to={asked === 'mint' ? 'collector' : 'gamify'} />
 
   // The pre-redesign homepage, kept for comparison.
   if (path.startsWith('/classic')) {
@@ -135,7 +154,7 @@ export default function App() {
     <>
       <CommandPalette />
       <Suspense fallback={blank}>
-        <EditionPicker />
+        <EditionRoute edition={EDITION} />
       </Suspense>
     </>
   )

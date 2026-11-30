@@ -28,7 +28,7 @@
  *   splash goes side by side, the rail stays hidden.
  */
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import EditionSwitch from '../../../../editions/EditionSwitch.jsx'
+import { siteUrl } from '../../../../shared/utils/site.js'
 import { MAX_TURNS } from '../../useVeronica.js'
 import { reduced } from '../../../../proposals/versus/fx.js'
 import Splash from './Splash.jsx'
@@ -115,7 +115,7 @@ function stateOf(v, cutting) {
   return 'done'
 }
 
-export default function VersusChat({ v, skin, setSkin }) {
+export default function VersusChat({ v, skin }) {
   const { messages, live, loading } = v
   const scrollRef = useRef(null)
   const inputRef = useRef(null)
@@ -257,14 +257,11 @@ export default function VersusChat({ v, skin, setSkin }) {
       </div>
 
       <header className="vq-top">
-        <a className="vq-back" href="#/versus"><span aria-hidden="true">◂</span> <span className="vq-back-l">EXIT TRAINING</span><span className="vq-back-s">EXIT</span><span className="vq-sr"> back to the Versus edition</span></a>
+        <a className="vq-back" href={siteUrl('gamify')}><span aria-hidden="true">◂</span> <span className="vq-back-l">EXIT TRAINING</span><span className="vq-back-s">EXIT</span><span className="vq-sr"> back to akashjames.com</span></a>
         <div className="vq-hud">
           <P1 rounds={rounds} />
           <Clock startedAt={live.startedAt} loading={loading} />
           <Super live={live} loading={loading} />
-        </div>
-        <div className="vq-dock">
-          <EditionSwitch current="versus" onPick={setSkin} always />
         </div>
       </header>
 

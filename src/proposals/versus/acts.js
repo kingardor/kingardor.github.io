@@ -1,4 +1,4 @@
-// Section → story act, in scroll order (shared with the edition switcher).
+// Section → story act, in scroll order (the ⌘K palette's section jumps use it too).
 export const ACTS = [
   { id: 'vs-title', seq: 'story-1' },
   { id: 'vs-story', seq: 'story-2' },

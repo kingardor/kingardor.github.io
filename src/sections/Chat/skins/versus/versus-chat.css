@@ -177,15 +177,6 @@
 }
 @keyframes vq-max { 50% { filter: brightness(1.35) hue-rotate(-20deg); } }
 
-.vq-dock { display: contents; }
-
-/* The edition switch: bottom-left under the rail on desktop (the input owns
-   the bottom centre), docked in the top bar elsewhere. */
-.vq .ed-switch, .vq .ed-switch.is-on {
-  left: max(22px, env(safe-area-inset-left)); bottom: max(18px, env(safe-area-inset-bottom));
-  transform: none;
-}
-
 /* ═══ Rail: INPUT HISTORY ═══ */
 .vq-rail {
   grid-area: rail; position: relative; z-index: 5; min-height: 0;
@@ -703,14 +694,11 @@
   .vq { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'top' 'stage'; }
   .vq-rail { display: none; }
   .vq-top { grid-template-columns: auto minmax(0, 1fr) auto; }
-  .vq-dock { display: flex; justify-content: flex-end; }
-  .vq .ed-switch, .vq .ed-switch.is-on { position: static; transform: none; box-shadow: none; }
   .vq-bg-face { right: -8vw; width: min(70vw, 560px); opacity: 0.4; }
 }
 @media (max-width: 860px) {
   .vq-top { grid-template-columns: auto 1fr; row-gap: 10px; padding-bottom: 10px; }
   .vq-hud { grid-column: 1 / -1; grid-row: 2; }
-  .vq-dock { grid-column: 2; grid-row: 1; }
 }
 
 /* ═══ Phones ═══ */
@@ -789,7 +777,6 @@
   .vq-cut-kicker { font-size: 0.54rem; letter-spacing: 0.14em; }
 }
 @media (max-width: 400px) {
-  .vq .ed-switch-k { display: none; }
   .vq-vs-you { font-size: 3.1rem; }
   .vq-vs-face { width: 112px; }
   .vq-vs-name { font-size: 1.8rem; }
@@ -799,7 +786,6 @@
 @media (max-height: 500px) and (orientation: landscape) {
   .vq-top { grid-template-columns: auto minmax(0, 1fr) auto; padding: 6px max(14px, env(safe-area-inset-right)) 6px max(14px, env(safe-area-inset-left)); gap: 12px; }
   .vq-hud { grid-column: 2; grid-row: 1; gap: 12px; }
-  .vq-dock { grid-column: 3; grid-row: 1; }
   .vq-back-l { display: none; }
   .vq-back-s { display: inline; }
   .vq-p1-sub, .vq-p2-sub, .vq-timer-k { display: none; }
@@ -808,7 +794,6 @@
   .vq-timer-n { font-size: 1.4rem; }
   .vq-p2-name, .vq-p1-name { font-size: 0.75rem; letter-spacing: 0.12em; }
   .vq-meter { height: 8px; }
-  .vq .ed-switch-k { display: none; }
   .vq-bg-face { width: 40vw; top: 12vh; }
 
   .vq-splash { gap: 14px; }

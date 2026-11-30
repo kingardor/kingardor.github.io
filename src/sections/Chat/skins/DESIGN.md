@@ -45,9 +45,10 @@ clouds."). Both skins build on those existing identities.
 6. **Phones first-class:** 390×844, 360×740, landscape 844×390. The input stays
    reachable above the keyboard (`100dvh`, safe-area insets), with no sideways
    scroll.
-7. **Chrome:** a back link to the visitor's edition and the edition switch
-   (`<EditionSwitch current={skin} onPick={setSkin} always />`) so reviewers
-   can flip skins in place.
+7. **Chrome:** a back link to the site the visitor came from (`siteUrl()`:
+   akashjames.com for Versus, collector.akashjames.com for Mint). The edition
+   switch that let reviewers flip skins in place was retired with the
+   peer-review build (Dec 2026); the skin comes from `?skin=`.
 
 ## VERSUS: "Training Room vs THE QUEEN"
 
