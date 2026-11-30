@@ -18,13 +18,25 @@ npm run preview    # Preview production build locally
 
 **Personal portfolio SPA** for Akash James (Director AI - BLUE). React 19 + Vite + Tailwind CSS 4. Design system: **Obsidian Monolith** — void black `#050505`, bone white `#ece9e2`, single ember accent `#ff3d00`. Tokens are `--ob-*` in `src/index.css`; legacy `--nm-*`/`--bg`/`--accent` names are aliases onto them (chat surfaces consume `--nm-*`). Fonts are self-hosted in `public/fonts/` (Clash Display, General Sans, JetBrains Mono) with `@font-face` in `index.html`.
 
+### Sites (one Worker, four hostnames)
+
+Versus won (Dec 2026). `src/shared/utils/site.js` picks the site by hostname (`public/boot.js` makes the same call before the bundle, for the loading screen):
+
+| Host | Site | Shows |
+|---|---|---|
+| `akashjames.com`, `www.`, `gamify.akashjames.com` | `gamify` | Versus |
+| `collector.akashjames.com` | `collector` | Mint in Box |
+| `veronica.akashjames.com` | `veronica` | the chat, full screen, at `/` |
+
+Elsewhere (localhost, workers.dev) it is the main site, and `?site=collector|veronica|gamify` picks one for testing; `siteUrl(site, params)` builds links between them (subdomains in production, `?site=` elsewhere). The custom domains are `routes` in `wrangler.jsonc`.
+
 ### Routing
 
-Hash-based via the custom `useHashPath` hook — no React Router. `App.jsx` branches (peer-review build): `/` → the edition picker, `/#/mint` and `/#/versus` → the two candidate designs, `/#/classic` → the pre-redesign `Home`, `/#/chat` → lazy ChatPage, `/#/lab/*` → the lab. In-page anchors (`#vs-story`, `#career`) never change the view: the hook puts the route back in the URL after the browser scrolls. Route swaps go through `src/shared/utils/navigate.js`, which wraps the hash change in the View Transitions API (clip-wipe + blur; instant fallback).
+Hash-based via the custom `useHashPath` hook — no React Router. `App.jsx` branches: `/` → the site's design (`EDITION`: Versus, or Mint on collector), `/#/classic` → the pre-redesign `Home`, `/#/lab/*` → the lab. On veronica every path is the chat. Elsewhere `/#/chat` (every "Ask Veronica" link, the hero prompt bar, ⌘K) hands over to veronica.akashjames.com (`ToVeronica`): the visitor's question travels as `?q=` and only pre-fills there, because sessionStorage doesn't cross subdomains and a bare `?q=` must never auto-send. Old peer-review links (`/#/mint`, `/#/versus`, `?edition=`) go to the site that now carries that design. A plain `#anchor` (`/#vs-select`), or a section the palette stashes in `sessionStorage['land']`, is landed on once the design has laid out. In-page anchors (`#vs-story`, `#career`) never change the view: the hook puts the route back in the URL after the browser scrolls. Route swaps go through `src/shared/utils/navigate.js`, which wraps the hash change in the View Transitions API (clip-wipe + blur; instant fallback).
 
-### Editions (peer-review build, `src/editions/`)
+### Editions (`src/editions/EditionRoute.jsx`)
 
-Akash can't choose between Mint in Box and Versus, so visitors pick. `EditionPicker` (at `/`) puts his portrait behind two edition cards; `?edition=mint|versus` deep-links. `EditionRoute` mounts an edition plus `EditionSwitch`, a floating bottom-centre toggle; switching keeps the story beat (the current act index → the same act in the other edition). The last edition is remembered in `localStorage['edition']` (the chat's back link uses it). Mint/Versus act lists live in `src/proposals/{mint,versus}/acts.js` so the switcher doesn't load either design.
+Mint in Box and Versus were a peer-review build (an edition picker at `/` and a floating switch); Akash chose Versus in Dec 2026 and both were retired. `EditionRoute` mounts the site's design. Mint/Versus act lists live in `src/proposals/{mint,versus}/acts.js` (the ⌘K palette's section jumps use them without loading a design).
 
 ### The Story Layer (the original cyborg film; now opt-in)
 
@@ -53,7 +65,7 @@ The pre-redesign homepage, now at `/#/classic`, is composed in `src/components/p
 
 ### Redesign lab (`/#/lab`)
 
-Where the redesign was built: three complete alternative homepages over the same content. Mint in Box and Versus won and are live as editions at `/#/mint` and `/#/versus` (the lab copies render the same components); `/#/lab/subject` (Subject 001), `/#/lab/mint` (Mint in Box), `/#/lab/versus` (Versus); hub at `/#/lab` (`src/proposals/LabIndex.jsx`). Each lives in `src/proposals/<slug>/` with its `BRIEF.md`; shared rules in `src/proposals/RULES.md`; shared helpers (`PixelAssembly`, `useFilm`, `useLoaderRelease`, `film.css`) in `src/proposals/shared/`. The anatomy figure "The Bench" is `src/anatomy/Bench.jsx`, reviewed at `/#/lab/bench`.
+Where the redesign was built: three complete alternative homepages over the same content. Versus is the live design (akashjames.com, gamify.) and Mint in Box lives on at collector.akashjames.com (the lab copies render the same components); `/#/lab/subject` (Subject 001), `/#/lab/mint` (Mint in Box), `/#/lab/versus` (Versus); hub at `/#/lab` (`src/proposals/LabIndex.jsx`). Each lives in `src/proposals/<slug>/` with its `BRIEF.md`; shared rules in `src/proposals/RULES.md`; shared helpers (`PixelAssembly`, `useFilm`, `useLoaderRelease`, `film.css`) in `src/proposals/shared/`. The anatomy figure "The Bench" is `src/anatomy/Bench.jsx`, reviewed at `/#/lab/bench`.
 
 ### Content / Data
 
@@ -61,7 +73,8 @@ All content lives in `src/content/index.js` — the single source imported by bo
 
 ### Chat ("Veronica" AI)
 
-- **Skins.** `/#/chat` is `ChatRoute.jsx`. It holds the engine (`useVeronica.js`: conversation, stream, seeding, history caps, `retry()`, per-turn `meta` timings) above a skin and picks the skin from `?skin=mint|versus|classic`, else the visitor's edition, else Mint. The edition switch on the chat swaps the skin in place, and the conversation survives.
+- **Where she lives.** veronica.akashjames.com (see Sites). The UI is `src/sections/Chat/`; her brain is `worker/index.js` (`SYSTEM` prompt, tools, the OpenRouter loop; `MODEL` in `wrangler.jsonc`); what she knows is `src/content/index.js`. The on-device Veronica (the private project) is a separate codebase, not in this repo.
+- **Skins.** `ChatRoute.jsx` holds the engine (`useVeronica.js`: conversation, stream, seeding, history caps, `retry()`, per-turn `meta` timings) above a skin and picks the skin from `?skin=mint|versus|classic` (query, or the hash on older links), else Versus. Links from collector ask for Mint.
   - `skins/mint/` is "Veronica, talking figure: box No.03, opened flat".
   - `skins/versus/` is "Training Room vs THE QUEEN".
   - `ChatPage.jsx` is the classic Obsidian skin.
@@ -72,12 +85,12 @@ All content lives in `src/content/index.js` — the single source imported by bo
 
 - `POST /api/chat` `{ text, history }` via `src/shared/utils/streamChat.js` (fetch + ReadableStream, inactivity timeout); typed SSE events (text/thinking/tool/block/error) render rich blocks in `src/sections/Chat/blocks/`. A stop, timeout or dropped stream keeps whatever already streamed.
 - The Worker streams every round (tool calls are stitched from deltas) — one generation per answer. `/api/chat` guards: foreign browser `Origin` → 403 (`ALLOWED_ORIGINS` + same-origin), per-IP `CHAT_LIMITER` rate limit → 429, 64KB body cap → 413, history sanitised to user/assistant string messages. Owner Mode is server-checked against the optional `OWNER_TOKEN` secret; the token never reaches the model.
-- Seeding: hero prompt bar / palette set `sessionStorage 'chat:seed'` + `#/chat?q=…`; only a stashed seed auto-sends — a bare `?q=` (e.g. a third-party link) just pre-fills the input
+- Seeding: hero prompt bar / palette set `sessionStorage 'chat:seed'` + `#/chat?q=…`; only a stashed seed auto-sends — a bare `?q=` (a third-party link, or the hand-over from the other sites) just pre-fills the input
 - Styled entirely by the `--nm-*` token aliases — recolor by editing tokens, not components
 
 ### Loading Screen
 
-Pure CSS splash in `index.html` (`#loader`). Dismissed by `main.jsx` once the background reports ready through `window.__storyProgress` (the portrait stage after its layers: seven, or two in lite rendering; the film after the opening act’s coarse frames, ~12 files; hard cap 5s from boot), the ~1.7s minimum, and `window.__resolveHeroReady` (called by `HeroSection` once Clash Display is loaded; 4s safety timeout). `window.__PRERENDER` skips dismissal during the prerender snapshot.
+Pure CSS splash in `index.html` (`#loader`), two designs: the Versus arcade screen on akashjames.com, gamify. and veronica. (P1's health bar is the progress, a move list ticks off FONTS / FIGHTER / ENGINE / STAGE, LOADING slams across a red −12° band and turns into FIGHT! before a diagonal wipe), and the classic "AJ." terminal on collector. `public/boot.js` picks it (`html[data-site]`), starts the loader's font and the two portrait layers the stage draws first (plate + subject of the shot it will pick) in parallel with the bundle, and owns the progress: `window.__loaderStep(step, 0..1)` from `main.jsx` (`app`, `stage` via `__storyProgress`, `done`). No endless loops or blend modes; reduced motion gets a fade. The prerender strips device classes (`is-lite`, `data-site`) from the snapshot: one shipped `is-lite` once switched lite CSS on for every desktop. Dismissed by `main.jsx` once the background reports ready through `window.__storyProgress` (the portrait stage after its layers: seven, or two in lite rendering; the film after the opening act’s coarse frames, ~12 files; hard cap 5s from boot), the ~1.7s minimum, and `window.__resolveHeroReady` (called by `HeroSection` once Clash Display is loaded; 4s safety timeout). `window.__PRERENDER` skips dismissal during the prerender snapshot.
 
 ### Deployment (Cloudflare Workers)
 

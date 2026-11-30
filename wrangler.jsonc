@@ -23,9 +23,15 @@
   // akashjames.com zone lives on Cloudflare (same account as copcars.in).
   // NOTE: the deploy token needs Zone › Workers Routes › Edit on this zone
   // (wrangler lists zone routes to reconcile custom domains).
+  // One Worker, four sites: the app picks the design by hostname
+  // (src/shared/utils/site.js). akashjames.com, www. and gamify. → Versus;
+  // collector. → Mint in Box; veronica. → the chat.
   "routes": [
     { "pattern": "akashjames.com", "custom_domain": true },
-    { "pattern": "www.akashjames.com", "custom_domain": true }
+    { "pattern": "www.akashjames.com", "custom_domain": true },
+    { "pattern": "gamify.akashjames.com", "custom_domain": true },
+    { "pattern": "collector.akashjames.com", "custom_domain": true },
+    { "pattern": "veronica.akashjames.com", "custom_domain": true }
   ],
   "vars": {
     "YT_CHANNEL_ID": "UCgJZkbxrBpbuHv4jOFuR8zQ",

@@ -2,7 +2,9 @@ import { useMemo } from 'react'
 import { DATA } from '../../components/prototype/dataAdapter.js'
 import { PROJECTS } from '../../content/index.js'
 import navigate from '../../shared/utils/navigate.js'
-import { EDITIONS, currentEdition, lastEdition, openEdition } from '../../editions/editions.js'
+import { SITE, EDITION, siteUrl } from '../../shared/utils/site.js'
+import { ACTS as MINT_ACTS } from '../../proposals/mint/acts.js'
+import { ACTS as VERSUS_ACTS } from '../../proposals/versus/acts.js'
 
 const SEED_KEY = 'chat:seed'
 
@@ -15,7 +17,7 @@ export function askVeronica(q) {
   }
 }
 
-// Home's sections in story order; both editions have one section per act in
+// Home's sections in story order; both designs have one section per act in
 // the same order, so a section jump maps onto them by index.
 const ACT_OF = { top: 0, career: 1, skills: 2, spotlight: 3, projects: 3, videos: 4, writing: 5, honours: 6, contact: 7 }
 
@@ -23,13 +25,14 @@ function jumpTo(id) {
   const here = document.getElementById(id)
   if (here && !location.hash.startsWith('#/chat')) { here.scrollIntoView({ behavior: 'smooth' }); return }
   const act = ACT_OF[id] ?? 0
-  const ed = currentEdition()
-  if (ed) {
-    document.getElementById(EDITIONS[ed].acts[act]?.id)?.scrollIntoView({ behavior: 'smooth' })
-    return
-  }
-  // Picker, chat or lab: open the visitor's edition at that section.
-  openEdition(lastEdition() ?? 'mint', act)
+  const target = (EDITION === 'mint' ? MINT_ACTS : VERSUS_ACTS)[act]?.id
+  const el = target && document.getElementById(target)
+  if (el && SITE !== 'veronica') { el.scrollIntoView({ behavior: 'smooth' }); return }
+  // Chat, lab or the classic page: open the design at that section (the
+  // edition page lands on a plain #anchor once it has laid out).
+  if (SITE === 'veronica') { location.assign(`${siteUrl('gamify')}#${target}`); return }
+  try { sessionStorage.setItem('land', target) } catch { /* private mode */ }
+  navigate('/')
 }
 
 const SECTION_ENTRIES = [

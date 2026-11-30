@@ -22,7 +22,7 @@ Each proposal is a complete, alternative homepage for akashjames.com, viewable a
 - Microcopy (labels, jokes, section names) is yours and should be loud. Numbers and claims
   are not: never invent a stat, a client, a date or a quote.
 - `private: true` projects (Veronica, CopCars.in) have no public source. Never link a repo
-  or show code for them. CopCars links to `copcars.in`; Veronica links to `#/chat`.
+  or show code for them. CopCars links to `copcars.in`; Veronica links to `#/chat` (which hands over to veronica.akashjames.com).
 - Show all 8 PROJECTS and all 6 BLUE_STACK items somewhere; ARCHIVE can be compact.
 - Voice: sassy, braggy, a bit unhinged, British spelling. One great line beats five okay ones.
 

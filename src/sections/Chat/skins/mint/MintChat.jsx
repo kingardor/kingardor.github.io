@@ -31,7 +31,7 @@
  * a small window, the name and grille. Right: booklet over a one-row coupon.
  */
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import EditionSwitch from '../../../../editions/EditionSwitch.jsx'
+import { siteUrl } from '../../../../shared/utils/site.js'
 import { AgeBadge, Barcode, Burst, Chrome, PrintMarks } from '../../../../proposals/mint/parts.jsx'
 import { Cover, Folio, Ghost, LiveTurn, ModelAnswer, StepGutter, UserAsk } from './Booklet.jsx'
 import Coupon from './Coupon.jsx'
@@ -67,7 +67,7 @@ function Counter({ messages }) {
   )
 }
 
-export default function MintChat({ v, setSkin }) {
+export default function MintChat({ v }) {
   const { messages, live, loading, suggestions } = v
   const scRef = useRef(null)
   const endRef = useRef(null)
@@ -180,9 +180,8 @@ export default function MintChat({ v, setSkin }) {
       </div>
 
       <header className="mbv-top">
-        <a className="mbv-back" href="#/mint"><span aria-hidden="true">‹</span> BACK<span className="mbv-hide-sm"> TO THE BOX</span></a>
+        <a className="mbv-back" href={siteUrl('collector')}><span aria-hidden="true">‹</span> BACK<span className="mbv-hide-sm"> TO THE BOX</span></a>
         <p className="mbv-top-fine" aria-hidden="true">AKASH JAMES COLLECTIBLES · SERIES 2026 · BOX No.03, OPENED FLAT</p>
-        <div className="mbv-switch"><EditionSwitch current="mint" onPick={setSkin} always /></div>
       </header>
 
       <aside className="mbv-front" aria-label="Veronica, talking figure, box No. 03">

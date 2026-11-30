@@ -8,7 +8,7 @@ import { ASSISTANT, CHAT_SUGGESTIONS } from '../../content/index.js'
 import ThinkingBlock from './components/ThinkingBlock'
 import ChatBlocks    from './blocks/ChatBlocks'
 import { Entropy }   from './components/Entropy'
-import { lastEdition } from '../../editions/editions.js'
+import { siteUrl } from '../../shared/utils/site.js'
 
 const TOOL_STATUS_LABELS = {
   get_youtube_videos:  'SCANNING VIDEOS...',
@@ -359,7 +359,7 @@ function ChatHeader({ loading }) {
         >
           {/* Back */}
           <a
-            href={`#/${lastEdition() ?? ''}`}
+            href={siteUrl('gamify')}
             className="flex items-center gap-1.5 hud-text"
             style={{ fontSize: '0.62rem', color: 'var(--nm-text-muted)', letterSpacing: '0.1em', textDecoration: 'none' }}
           >
