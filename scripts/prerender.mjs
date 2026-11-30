@@ -106,6 +106,12 @@ try {
     { timeout: 10_000 }
   ).catch(() => console.warn('  ⚠️  page content not found in 10 s; snapshotting what rendered'))
 
+  // Classes that describe the machine taking the snapshot, not the visitor:
+  // headless Chrome counts as lite, and a shipped `is-lite` once switched lite
+  // CSS on for every desktop. main.jsx sets these for the real device.
+  await page.evaluate(() => {
+    document.documentElement.classList.remove('is-lite', 'lenis', 'lenis-stopped')
+  })
   const html = await page.content()
   writeFileSync(join(DIST, 'index.html'), html, 'utf8')
   console.log('✅  Pre-rendered / → dist/index.html')

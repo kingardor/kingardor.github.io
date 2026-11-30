@@ -36,7 +36,11 @@ export function isLite() {
   return lite
 }
 
-/** Called once at boot (main.jsx): marks <html> so CSS can drop costly effects. */
+/**
+ * Called once at boot (main.jsx): marks <html> so CSS can drop costly effects.
+ * Set both ways: the prerendered snapshot was taken in headless Chrome (which
+ * counts as lite) and once shipped `class="is-lite"` to every visitor.
+ */
 export function applyLite() {
-  if (typeof document !== 'undefined' && isLite()) document.documentElement.classList.add('is-lite')
+  if (typeof document !== 'undefined') document.documentElement.classList.toggle('is-lite', isLite())
 }
