@@ -102,3 +102,5 @@ only small idle bobs loop. Reduced motion turns all of it off.
 ## Don'ts
 No pixel-art retro (modern fighting-game energy, not 8-bit); no franchise references; no
 emoji; don't bury his face in the film under UI; no unreadable text on fluoro (check contrast).
+
+- **Player 2 (Dec 2026).** Veronica waits bottom right as P2, "2P · VERONICA · READY · PRESS TO TALK": an ink plate with her face, in the chapter's ink. A fighting game's open 2P slot means someone is ready to play. It's hidden on the title and in the last section, and tucks away on phones while reading. Hover or focus opens a quick-ask card. See `Player2.jsx`.

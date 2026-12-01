@@ -4,6 +4,7 @@ import useLoaderRelease from '../shared/useLoaderRelease.js'
 import { ACTS } from './data.js'
 import TitleScreen from './TitleScreen.jsx'
 import { Hud, Combo, Credits, Announcer, FlashLayer } from './Hud.jsx'
+import Player2 from './Player2.jsx'
 import CutIn from './CutIn.jsx'
 import { StoryMode } from './StoryMode.jsx'
 import MoveList from './MoveList.jsx'
@@ -48,6 +49,7 @@ export default function Versus() {
         <Continue />
         <Combo />
         <Credits />
+        <Player2 />
         <CutIn />
         <Announcer />
         <FlashLayer />

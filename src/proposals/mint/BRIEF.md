@@ -99,3 +99,5 @@ nothing floats.
 No Hot Wheels, Matchbox, Funko or Mattel lookalikes (no flame logos, no blister shapes copied
 from a brand); no stock clip-art; no muddy gradients; the act-1 window must frame his face,
 never cover it.
+
+- **Veronica's status (Dec 2026).** The top bar's ASK VERONICA button carries a live dot and "No.03 · ONLINE" (her talking figure is box No.03).

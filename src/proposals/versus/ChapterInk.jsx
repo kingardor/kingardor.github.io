@@ -5,7 +5,7 @@ import { ACTS, CHAPTER_INKS } from './data.js'
 // The fixed layers that sit over every section and follow the act on screen:
 // the portrait's tint, the halftone print, the HUD and the combo meter.
 // (Banners, round calls and the VS screen take their ink when they mount.)
-const CHROME = '.vs-film, .vs-print, .vs-hud, .vs-combo'
+const CHROME = '.vs-film, .vs-print, .vs-hud, .vs-combo, .vs-p2'
 
 /**
  * Chapter colours (data.js CHAPTER_INKS) as --vs-spot.

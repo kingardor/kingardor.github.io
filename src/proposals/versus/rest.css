@@ -379,3 +379,86 @@ a.vs-trophy-in:hover, a.vs-trophy-in:focus-visible { border-color: var(--vs-hi);
   .vs-ch-field input, .vs-ch-field textarea { font-size: 1rem; } /* 16px: no iOS zoom on focus */
   .vs-ch-talk { justify-self: stretch; }
 }
+
+/* ═══ Player 2: Veronica, ready to talk (Player2.jsx) ═══
+   Bottom right, an ink plate on the -12° skew wearing the chapter's ink as
+   its shadow. Slides in once past the title; nothing loops. */
+.vs-p2 {
+  position: fixed; z-index: 46;
+  right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom));
+  display: grid; justify-items: end;
+  transform: translateX(calc(100% + 40px)); visibility: hidden;
+  transition: transform 0.35s cubic-bezier(.2,.9,.2,1), visibility 0s linear 0.35s;
+}
+.vs-p2.is-on { transform: none; visibility: visible; transition: transform 0.35s cubic-bezier(.2,.9,.2,1), visibility 0s; }
+.vs-p2-plate {
+  order: 2; position: relative; display: grid; grid-template-columns: auto 1fr; align-items: stretch;
+  min-height: 56px; color: var(--vs-paper); text-decoration: none;
+  background: var(--vs-ink); border: 2px solid var(--vs-paper);
+  box-shadow: 6px 6px 0 var(--vs-spot); transform: skewX(-12deg);
+  transition: transform 0.14s cubic-bezier(.2,.9,.3,1.3), box-shadow 0.14s;
+}
+.vs-p2-plate:hover, .vs-p2-plate:focus-visible { transform: skewX(-12deg) translate(-3px, -3px); box-shadow: 9px 9px 0 var(--vs-spot); }
+.vs-p2-plate:active { transform: skewX(-12deg) translate(2px, 2px); box-shadow: 3px 3px 0 var(--vs-spot); }
+.vs-p2-face {
+  width: 60px; margin: -2px 0 -2px -2px; border: 2px solid var(--vs-paper);
+  background: #05060a url('/work/veronica/face-2p.webp') center / cover no-repeat;
+}
+.vs-p2-body { display: grid; align-content: center; row-gap: 4px; padding: 7px 16px 7px 12px; transform: skewX(12deg); }
+.vs-p2-top { display: flex; align-items: center; gap: 8px; }
+.vs-p2-tag { font: 900 1.05rem/1 var(--vs-display); background: var(--vs-spot); color: var(--vs-ink); padding: 2px 6px 0; }
+.vs-p2-name { font: 900 1.4rem/0.9 var(--vs-display); letter-spacing: 0.06em; }
+.vs-p2-st { display: flex; align-items: center; gap: 7px; font-size: 0.62rem; letter-spacing: 0.2em; color: rgba(244, 241, 234, 0.85); white-space: nowrap; }
+.vs-p2-st i { width: 8px; height: 8px; border-radius: 50%; background: #3DFF8B; box-shadow: 0 0 0 2px var(--vs-ink), 0 0 0 3px #3DFF8B; }
+.vs-p2-st b { font-weight: 500; color: var(--vs-paper); }
+
+/* the quick-ask card: wide screens with a pointer, on hover or focus */
+.vs-p2-ask {
+  order: 1; width: 340px; margin-bottom: 14px; padding: 12px 14px 12px;
+  background: var(--vs-paper); color: var(--vs-ink); border: 2px solid var(--vs-ink); box-shadow: 6px 6px 0 var(--vs-ink);
+  opacity: 0; visibility: hidden; transform: translateY(8px);
+  transition: opacity 0.16s ease, transform 0.18s cubic-bezier(.2,.9,.2,1), visibility 0s linear 0.18s;
+  position: relative;
+}
+/* a bridge over the gap, so the pointer can travel from plate to card */
+.vs-p2-ask::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 16px; }
+@media (hover: hover) and (min-width: 721px) {
+  .vs-p2:hover .vs-p2-ask, .vs-p2:focus-within .vs-p2-ask {
+    opacity: 1; visibility: visible; transform: none; transition: opacity 0.16s ease, transform 0.18s cubic-bezier(.2,.9,.2,1), visibility 0s;
+  }
+}
+.vs-p2-line { margin: 0 0 9px; font: 400 1.05rem/1.2 var(--vs-marker); }
+.vs-p2-field { display: flex; border: 2px solid var(--vs-ink); }
+.vs-p2-field input {
+  flex: 1; min-width: 0; padding: 10px; border: 0; outline: none; background: #fff;
+  font: 500 0.82rem/1.2 var(--vs-mono, 'JetBrains Mono', monospace); color: var(--vs-ink);
+}
+.vs-p2-field input::placeholder { color: #6b6b6b; }
+.vs-p2-field:focus-within { outline: 3px solid var(--vs-spot); outline-offset: 2px; }
+.vs-p2-field button { font: 900 1.1rem/1 var(--vs-display); background: var(--vs-ink); color: var(--vs-paper); padding: 0 14px; border: 0; cursor: pointer; }
+.vs-p2-field button:hover { background: var(--vs-spot); color: var(--vs-ink); }
+.vs-p2-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.vs-p2-chips button {
+  font: 500 0.66rem/1 var(--vs-mono, 'JetBrains Mono', monospace); letter-spacing: 0.04em; color: var(--vs-ink);
+  background: transparent; border: 1px solid var(--vs-ink); padding: 6px 8px; cursor: pointer;
+}
+.vs-p2-chips button:hover, .vs-p2-chips button:focus-visible { background: var(--vs-ink); color: var(--vs-paper); }
+
+/* CREDITS moves to the bottom-left corner; the trophy toasts sit above P2 */
+.vs-credits { right: auto; left: clamp(10px, 2vw, 28px); }
+.vs-toasts { bottom: 104px; }
+
+@media (max-width: 720px) {
+  .vs-p2 { right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); }
+  .vs-p2-ask { display: none; }
+  .vs-p2-face { width: 50px; }
+  .vs-p2-plate { min-height: 50px; }
+  .vs-p2-name { font-size: 1.15rem; }
+  .vs-p2-st { font-size: 0.56rem; letter-spacing: 0.16em; }
+  .vs-p2-body { padding: 6px 12px 6px 10px; }
+  .vs-credits { display: none; } /* the corner belongs to P2 on phones */
+  .vs-toasts { bottom: 82px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vs-p2, .vs-p2.is-on, .vs-p2-ask, .vs-p2-plate { transition: none; }
+}
