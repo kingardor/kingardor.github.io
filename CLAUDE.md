@@ -74,6 +74,7 @@ All content lives in `src/content/index.js` — the single source imported by bo
 ### Chat ("Veronica" AI)
 
 - **Where she lives.** veronica.akashjames.com (see Sites). The UI is `src/sections/Chat/`; her brain is `worker/index.js` (`SYSTEM` prompt, tools, the OpenRouter loop; `MODEL` in `wrangler.jsonc`); what she knows is `src/content/index.js`. The on-device Veronica (the private project) is a separate codebase, not in this repo.
+- **On the sites.** Versus shows her as Player 2 (`src/proposals/versus/Player2.jsx`): a "2P · VERONICA · READY" plate bottom right once past the title, in the chapter's ink. It tucks away on phones while you scroll down, steps aside in the last section (TALK TO THE BOSS) and while a VS screen is open. Hover or focus opens a quick-ask card that hands the question over. CREDITS moved to bottom left, and is hidden on phones. Mint's top-bar ASK VERONICA button carries a live "No.03 · ONLINE" status. Both are plain links (`#/chat` → veronica), with no chat code on the sites.
 - **Skins.** `ChatRoute.jsx` holds the engine (`useVeronica.js`: conversation, stream, seeding, history caps, `retry()`, per-turn `meta` timings) above a skin and picks the skin from `?skin=mint|versus|classic` (query, or the hash on older links), else Versus. Links from collector ask for Mint.
   - `skins/mint/` is "Veronica, talking figure: box No.03, opened flat".
   - `skins/versus/` is "Training Room vs THE QUEEN".

@@ -36,7 +36,10 @@ function TopTag() {
           COLLECTED {opened.length}/8
           <i aria-hidden="true">{PROJECTS.map(p => <b key={p.slug} className={opened.includes(p.slug) ? 'on' : ''} />)}</i>
         </a>
-        <a className="mb-btn mb-top-ask" href="#/chat">ASK VERONICA ▸</a>
+        <a className="mb-btn mb-top-ask" href="#/chat" aria-label="Ask Veronica, talking figure No. 3. She’s online.">
+          <span className="mb-top-ask-l">ASK VERONICA ▸</span>
+          <small aria-hidden="true"><i />No.03 · ONLINE</small>
+        </a>
       </div>
     </nav>
   )

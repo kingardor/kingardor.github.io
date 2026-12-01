@@ -175,7 +175,10 @@ html.is-lite .mb-garage { display: none; } /* a screen-blended full-screen wash:
 .mb-top-count i { font-style: normal; display: inline-flex; gap: 2px; }
 .mb-top-count i b { width: 7px; height: 10px; border-radius: 1px; background: #c9c3b6; display: inline-block; }
 .mb-top-count i b.on { background: var(--mb-ember); }
-.mb-top-ask { padding: 0.55rem 0.8rem 0.48rem; font-size: 0.75rem; }
+.mb-top-ask { padding: 0.55rem 0.8rem 0.48rem; font-size: 0.75rem; flex-direction: column; align-items: flex-start; gap: 0.3em; }
+/* Veronica's status: a live dot and her figure number, in words as well as colour */
+.mb-top-ask small { display: inline-flex; align-items: center; gap: 0.45em; font: 500 0.58rem/1 var(--mb-mono); letter-spacing: 0.1em; }
+.mb-top-ask small i { width: 7px; height: 7px; border-radius: 50%; background: #18B85A; box-shadow: 0 0 0 2px #111; }
 
 /* ══════════════════════ HERO: the mega-box ══════════════════════ */
 .mb-hero { position: relative; height: 300svh; }
